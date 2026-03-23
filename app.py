@@ -62,7 +62,7 @@ if uploaded_file:
                 max_tokens=100
             )
 
-            search_keywords_clean = keywords.replace("\n", "").strip()
+            search_keywords_clean = keywords.split(",")[0].strip()
 
         st.success(f"✅Extracted Job Keywords: {search_keywords_clean}")
 
@@ -75,7 +75,7 @@ if uploaded_file:
 
         if linkedin_jobs:
             for job in linkedin_jobs:
-                st.markdown(f"*{job.get('title')}* at {job.get('companyName')}")
+                st.markdown(f"*{job.get('title')}* at {job.get('company')}")
                 st.markdown(f"- 📍 {job.get('location')}")
                 st.markdown(f"- 🔗 [View Job]({job.get('link')})")
                 st.markdown("---")
@@ -87,9 +87,9 @@ if uploaded_file:
 
         if naukri_jobs:
             for job in naukri_jobs:
-                st.markdown(f"*{job.get('title')}* at {job.get('companyName')}")
+                st.markdown(f"*{job.get('title')}* at {job.get('company')}")
                 st.markdown(f"- 📍 {job.get('location')}")
-                st.markdown(f"- 🔗 [View Job]({job.get('url')})")
+                st.markdown(f"- 🔗 [View Job]({job.get('link')})")
                 st.markdown("---")
         else:
             st.warning("No Naukri jobs found.")
