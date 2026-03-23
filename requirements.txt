@@ -1,0 +1,8 @@
+streamlit
+pymupdf
+python-dotenv
+apify-client
+google-genai
+groq
+fitz
+fitz
